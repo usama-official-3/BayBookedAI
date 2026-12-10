@@ -1,26 +1,278 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   BayBookedAI — Premium landing (v2, light)
+   Crisp white surfaces, soft layered shadows, brand blue/violet accents.
+   Performance rules: no animated blur, no backdrop-filter except the
+   navbar, only transform/opacity animations.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink-950: #050a18;
+  --color-ink-900: #0b1221;
+  --color-ink-800: #151e33;
+  --color-ink-700: #27324a;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-canvas: #f6f8fc;
+  --color-mist: #eef3fb;
+  --color-line: #e4e9f2;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-200: #bcd3ff;
+  --color-brand-300: #8fb4ff;
+  --color-brand-400: #5b8ff9;
+  --color-brand-500: #2f6fed;
+  --color-brand-600: #2459d1;
+  --color-violet-100: #ebe8ff;
+  --color-violet-400: #8b7dff;
+  --color-violet-500: #6b5cff;
+  --color-cyan-500: #0ea5e9;
+  --color-mint-500: #10b981;
+  --color-mint-600: #059669;
+  --color-amber-400: #fbbf24;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --shadow-card:
+    0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -10px rgb(16 24 40 / 0.1),
+    0 24px 48px -24px rgb(16 24 40 / 0.12);
+  --shadow-float:
+    0 1px 2px rgb(16 24 40 / 0.06), 0 12px 28px -8px rgb(16 24 40 / 0.16),
+    0 32px 64px -28px rgb(31 64 160 / 0.28);
+  --shadow-glow: 0 10px 30px -8px rgb(47 111 237 / 0.55);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 7s linear infinite;
+  --animate-ring: ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-sheen: sheen 4s ease-in-out infinite;
+  --animate-blink: blink 1.4s ease-in-out infinite;
+  --animate-orbit: spin 14s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+  @keyframes ring {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -8px, 0); }
+  }
+  @keyframes sheen {
+    0%, 60% { transform: translateX(-130%) skewX(-20deg); }
+    100% { transform: translateX(260%) skewX(-20deg); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
   }
 }
 
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #ffffff;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scale the whole (rem-based) layout up on very large monitors */
+@media (min-width: 1920px) {
+  html { font-size: 112.5%; }
+}
+@media (min-width: 2400px) {
+  html { font-size: 131.25%; }
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- Utilities ---------- */
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* Brand gradient text (light-background safe contrast) */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #2f6fed 0%, #6b5cff 35%, #0ea5e9 70%, #2f6fed 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bright card surface */
+@utility card {
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+
+/* Floating UI card used on top of imagery (no backdrop blur = cheap) */
+@utility float-card {
+  background: rgb(255 255 255 / 0.96);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: var(--shadow-float);
+}
+
+/* Faint dotted grid that fades out at the edges */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(15 23 42 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 25%, transparent 75%);
+}
+
+/* Static pastel mesh background (no filters, no animation) */
+@utility bg-mesh {
+  background:
+    radial-gradient(50% 55% at 88% 12%, rgb(107 92 255 / 0.14), transparent 70%),
+    radial-gradient(45% 50% at 8% 30%, rgb(14 165 233 / 0.12), transparent 70%),
+    radial-gradient(60% 50% at 55% 100%, rgb(47 111 237 / 0.1), transparent 70%),
+    #f6f8fc;
+}
+
+/* Gradient hairline border via mask (static) */
+@utility ring-gradient {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(47 111 237 / 0.45), rgb(107 92 255 / 0.15) 40%, rgb(228 233 242 / 0.9) 60%, rgb(14 165 233 / 0.35));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Cursor-follow light for cards (desktop only; --mx/--my set from JS) */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -20%), rgb(47 111 237 / 0.07), transparent 45%);
+    opacity: var(--spot, 0);
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Skip rendering work for off-screen sections until they are near */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Voice waveform bars */
+.wave-bar {
+  animation-name: wave;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes wave {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes flow {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+/* ---------- Final CTA: living car scene (transform/opacity only) ---------- */
+.cta-kenburns { transform-origin: 74% 56%; animation: cta-kenburns 24s ease-in-out infinite alternate; }
+@keyframes cta-kenburns { from { transform: scale(1.22); } to { transform: scale(1.32) translate3d(-1%, 0.3%, 0); } }
+
+.cta-headlight { animation: cta-headlight 3.2s ease-in-out infinite; }
+@keyframes cta-headlight { 0%, 100% { opacity: 0.7; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.12); } }
+
+.cta-beam { animation: cta-beam 3.2s ease-in-out infinite; }
+@keyframes cta-beam { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.65; } }
+
+.cta-sweep { animation: cta-sweep 6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+@keyframes cta-sweep {
+  0% { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
+  8% { opacity: 1; }
+  40% { transform: translateX(420%) skewX(-20deg); opacity: 1; }
+  48%, 100% { transform: translateX(420%) skewX(-20deg); opacity: 0; }
+}
+
+.cta-streak { opacity: 0; animation: cta-streak 3.8s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes cta-streak {
+  0% { transform: translateX(-60%) scaleX(0.3); opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 0.9; }
+  100% { transform: translateX(320%) scaleX(1); opacity: 0; }
+}
+
+.cta-neon { animation: cta-neon 7s steps(1) infinite; }
+@keyframes cta-neon {
+  0%, 44%, 47%, 49%, 100% { opacity: 1; }
+  45% { opacity: 0.35; }
+  48% { opacity: 0.5; }
+}
+
+.cta-chip { opacity: 0; animation: cta-chip 10.5s ease-in-out infinite; }
+@keyframes cta-chip {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  4%, 29% { opacity: 1; transform: none; }
+  33%, 100% { opacity: 0; transform: translateY(-10px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-chip:first-child { opacity: 1; animation: none; }
+  .cta-streak { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
