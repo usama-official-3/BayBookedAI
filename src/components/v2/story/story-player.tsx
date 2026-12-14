@@ -262,11 +262,11 @@ export function StoryPlayer() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            <p className="font-mono text-[12px] tracking-[0.22em] text-[#7aa5ff]">
-              CHAPTER {chapter.n} / 0{CHAPTERS.length} <span className="text-white/35">· DEMO DATA</span>
+            <p className="font-mono text-[12px] tracking-[0.22em] text-[#2f6fed] dark:text-[#7aa5ff]">
+              CHAPTER {chapter.n} / 0{CHAPTERS.length} <span className="text-[#0e1726]/35 dark:text-white/35">· DEMO DATA</span>
             </p>
-            <h3 className="mt-2 font-display text-[1.45rem] font-semibold tracking-[-0.02em] text-white sm:text-[1.9rem]">{chapter.title}</h3>
-            <p className="mx-auto mt-2 max-w-xl text-[14.5px] leading-relaxed text-white/60 sm:text-[15.5px]">{chapter.body}</p>
+            <h3 className="mt-2 font-display text-[1.45rem] font-semibold tracking-[-0.02em] text-[#0b1221] sm:text-[1.9rem] dark:text-white">{chapter.title}</h3>
+            <p className="mx-auto mt-2 max-w-xl text-[14.5px] leading-relaxed text-[#0e1726]/60 sm:text-[15.5px] dark:text-white/60">{chapter.body}</p>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -274,7 +274,7 @@ export function StoryPlayer() {
       {/* Stage */}
       <div ref={stageBox} className="w-full">
         <div
-          className="relative mx-auto overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#070c17] shadow-[0_50px_120px_-40px_rgb(0_0_0/0.9)]"
+          className="relative mx-auto overflow-hidden rounded-[1.6rem] border border-[#0e1726]/[0.08] bg-[linear-gradient(180deg,#eef3fb,#e5ebf5)] shadow-[0_40px_100px_-40px_rgb(15_23_42/0.35)] dark:border-white/[0.08] dark:bg-none dark:bg-[#070c17] dark:shadow-[0_50px_120px_-40px_rgb(0_0_0/0.9)]"
           style={{ width: box?.w ?? "100%", height: box ? design.h * scale : undefined, aspectRatio: box ? undefined : `${design.w} / ${design.h}` }}
         >
           {box ? (
@@ -291,7 +291,7 @@ export function StoryPlayer() {
             type="button"
             onClick={toggle}
             aria-label={playing ? "Pause story" : "Play story"}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[#05080f] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0b1221] text-white transition hover:scale-105 dark:bg-white dark:text-[#05080f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]"
           >
             {playing ? <Pause className="size-4.5 fill-current" aria-hidden /> : <Play className="ml-0.5 size-4.5 fill-current" aria-hidden />}
           </button>
@@ -302,7 +302,7 @@ export function StoryPlayer() {
             aria-label={muted ? "Turn sound on" : "Mute sound"}
             className={cn(
               "flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]",
-              muted ? "border-white/15 text-white/80 hover:bg-white/5" : "border-[#3978f6] bg-[#3978f6]/15 text-white",
+              muted ? "border-[#0e1726]/15 text-[#0e1726]/80 hover:bg-[#0e1726]/5 dark:border-white/15 dark:text-white/80 dark:hover:bg-white/5" : "border-[#3978f6] bg-[#3978f6]/15 text-[#1d4fb5] dark:text-white",
             )}
           >
             {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
@@ -323,22 +323,22 @@ export function StoryPlayer() {
                   className="group relative h-6 min-w-0 flex-1"
                   style={{ flexGrow: c.duration }}
                 >
-                  <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/12 transition group-hover:h-1.5">
-                    <span className="absolute inset-y-0 left-0 rounded-full bg-[#7aa5ff]" style={{ width: `${p * 100}%` }} />
+                  <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-[#0e1726]/10 transition group-hover:h-1.5 dark:bg-white/12">
+                    <span className="absolute inset-y-0 left-0 rounded-full bg-[#3978f6] dark:bg-[#7aa5ff]" style={{ width: `${p * 100}%` }} />
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <span className="hidden shrink-0 font-mono text-[12px] text-white/50 tabular-nums sm:inline">
+          <span className="hidden shrink-0 font-mono text-[12px] text-[#0e1726]/50 tabular-nums sm:inline dark:text-white/50">
             {fmt(shown)} / {fmt(TOTAL)}
           </span>
           <button
             type="button"
             onClick={replay}
             aria-label="Replay from the start"
-            className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 text-white/80 transition hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]"
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-[#0e1726]/15 text-[#0e1726]/80 transition hover:bg-[#0e1726]/5 dark:border-white/15 dark:text-white/80 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]"
           >
             <RotateCcw className="size-4" aria-hidden />
           </button>
@@ -353,16 +353,16 @@ export function StoryPlayer() {
                 onClick={() => goTo(i)}
                 className={cn(
                   "w-full rounded-xl border px-3 py-2.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]",
-                  i === idx ? "border-[#3978f6]/60 bg-[#3978f6]/10" : "border-white/[0.07] hover:border-white/15 hover:bg-white/[0.03]",
+                  i === idx ? "border-[#3978f6]/60 bg-[#3978f6]/10" : "border-[#0e1726]/[0.08] bg-white/50 hover:border-[#0e1726]/15 dark:border-white/[0.07] dark:bg-transparent dark:hover:border-white/15 dark:hover:bg-white/[0.03]",
                 )}
               >
-                <span className={cn("block font-mono text-[11px]", i === idx ? "text-[#7aa5ff]" : "text-white/40")}>{c.n}</span>
-                <span className={cn("mt-0.5 block text-[13px] leading-snug font-semibold", i === idx ? "text-white" : "text-white/65")}>{c.title}</span>
+                <span className={cn("block font-mono text-[11px]", i === idx ? "text-[#2f6fed] dark:text-[#7aa5ff]" : "text-[#0e1726]/40 dark:text-white/40")}>{c.n}</span>
+                <span className={cn("mt-0.5 block text-[13px] leading-snug font-semibold", i === idx ? "text-[#0b1221] dark:text-white" : "text-[#0e1726]/65 dark:text-white/65")}>{c.title}</span>
               </button>
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-center text-[12px] text-white/40">
+        <p className="mt-4 text-center text-[12px] text-[#0e1726]/45 dark:text-white/40">
           Sound is off until you turn it on. The call audio is a synthetic demo voice; all names, numbers and emails are fictional.
         </p>
       </div>

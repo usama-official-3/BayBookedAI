@@ -159,12 +159,12 @@ export function AiOrb({ speaking, size = 132, className }: { speaking: boolean; 
 
 export function AppWindow({ children, className, title = "BayBookedAI · Dashboard" }: { children: ReactNode; className?: string; title?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-2xl bg-[#0d1524] shadow-[0_40px_100px_-30px_rgb(0_0_0/0.85),0_0_0_1px_rgb(255_255_255/0.08)]", className)}>
-      <div className="flex h-9 items-center gap-2 border-b border-white/[0.06] px-4">
+    <div className={cn("overflow-hidden rounded-2xl bg-[#e8edf5] shadow-[0_40px_100px_-40px_rgb(15_23_42/0.4),0_0_0_1px_rgb(15_23_42/0.08)] dark:bg-[#0d1524] dark:shadow-[0_40px_100px_-30px_rgb(0_0_0/0.85),0_0_0_1px_rgb(255_255_255/0.08)]", className)}>
+      <div className="flex h-9 items-center gap-2 border-b border-[#0e1726]/[0.06] px-4 dark:border-white/[0.06]">
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
         <span className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="mx-auto rounded-md bg-white/[0.06] px-3 py-0.5 text-[11px] text-white/55">{title}</span>
+        <span className="mx-auto rounded-md bg-[#0e1726]/[0.05] px-3 py-0.5 text-[11px] text-[#0e1726]/55 dark:bg-white/[0.06] dark:text-white/55">{title}</span>
       </div>
       <div className="relative h-[calc(100%-2.25rem)]">{children}</div>
     </div>

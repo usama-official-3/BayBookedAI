@@ -72,7 +72,7 @@ export function SceneTransfer({ t, layout }: SceneProps) {
           </Show>
         </Pos>
         <svg className="pointer-events-none absolute top-0 left-0" width="1180" height="640" aria-hidden>
-          <path d="M560 238 C 560 360, 640 380, 772 372" fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="2" />
+          <path d="M560 238 C 560 360, 640 380, 772 372" fill="none" className="stroke-[#0e1726]/10 dark:stroke-white/10" strokeWidth="2" />
           <motion.path
             d="M560 238 C 560 360, 640 380, 772 372"
             fill="none"
@@ -83,8 +83,8 @@ export function SceneTransfer({ t, layout }: SceneProps) {
             animate={{ pathLength: draw }}
             transition={{ duration: 0.15 }}
           />
-          {draw >= 1 ? <path d="M560 238 C 560 360, 640 380, 772 372" fill="none" stroke="#bcd3ff" strokeWidth="2.5" className="v2-dash" /> : null}
-          <text x="590" y="298" fill="rgb(255 255 255 / 0.5)" fontSize="12" fontFamily="var(--font-sans)">
+          {draw >= 1 ? <path d="M560 238 C 560 360, 640 380, 772 372" fill="none" strokeWidth="2.5" className="v2-dash stroke-[#3978f6] dark:stroke-[#bcd3ff]" /> : null}
+          <text x="590" y="298" className="fill-[#0e1726]/50 dark:fill-white/50" fontSize="12" fontFamily="var(--font-sans)">
             Forward when no answer
           </text>
         </svg>
@@ -95,7 +95,7 @@ export function SceneTransfer({ t, layout }: SceneProps) {
         </Pos>
         <Pos x={390} y={520} w={740}>
           <Show when={t > 3.2}>
-            <p className="font-display text-[1.35rem] leading-snug text-white/90">“{AGENT.greeting}”</p>
+            <p className="font-display text-[1.35rem] leading-snug text-[#0b1221]/90 dark:text-white/90">“{AGENT.greeting}”</p>
           </Show>
         </Pos>
       </>
@@ -109,7 +109,7 @@ export function SceneTransfer({ t, layout }: SceneProps) {
         <ShopNode />
       </Pos>
       <svg className="pointer-events-none absolute top-0 left-0" width="420" height="760" aria-hidden>
-        <line x1="210" y1="166" x2="210" y2="246" stroke="rgb(255 255 255 / 0.08)" strokeWidth="2" />
+        <line x1="210" y1="166" x2="210" y2="246" className="stroke-[#0e1726]/10 dark:stroke-white/10" strokeWidth="2" />
         <motion.line x1="210" y1="166" x2="210" y2="246" stroke="#6b9bff" strokeWidth="2.5" initial={false} animate={{ pathLength: draw }} transition={{ duration: 0.15 }} />
       </svg>
       <Pos x={44} y={250} w={332}>
@@ -119,7 +119,7 @@ export function SceneTransfer({ t, layout }: SceneProps) {
       </Pos>
       <Pos x={24} y={640} w={372}>
         <Show when={t > 3.2}>
-          <p className="text-center font-display text-[1.05rem] leading-snug text-white/90">“{AGENT.greeting}”</p>
+          <p className="text-center font-display text-[1.05rem] leading-snug text-[#0b1221]/90 dark:text-white/90">“{AGENT.greeting}”</p>
         </Show>
       </Pos>
     </>

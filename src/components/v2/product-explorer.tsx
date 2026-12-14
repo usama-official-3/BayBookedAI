@@ -808,14 +808,14 @@ export function ProductExplorer() {
             onClick={() => setTab(id)}
             className={cn(
               "flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[13.5px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]",
-              tab === id ? "border-white bg-white text-[#05080f]" : "border-white/12 text-white/70 hover:border-white/25 hover:text-white",
+              tab === id ? "border-[#0b1221] bg-[#0b1221] text-white dark:border-white dark:bg-white dark:text-[#05080f]" : "border-[#0e1726]/12 bg-white/60 text-[#0e1726]/70 hover:border-[#0e1726]/25 hover:text-[#0e1726] dark:border-white/12 dark:bg-transparent dark:text-white/70 dark:hover:border-white/25 dark:hover:text-white",
             )}
           >
             <Icon className="size-4" aria-hidden /> {label}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-center text-[14px] text-white/55">{current.hint}</p>
+      <p className="mt-3 text-center text-[14px] text-[#0e1726]/55 dark:text-white/55">{current.hint}</p>
 
       <AppWindow className="relative mt-6" title={`BayBookedAI · ${current.label}`}>
         <div id="explorer-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="v2-app relative min-h-[34rem] bg-app-bg p-3 sm:p-5">
@@ -841,7 +841,7 @@ export function ProductExplorer() {
           {node}
         </div>
       </AppWindow>
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-white/40">
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-[#0e1726]/45 dark:text-white/40">
         <Check className="size-3.5" aria-hidden /> Nothing here connects to a live account — no calls, bookings or emails are created.
       </p>
     </div>

@@ -70,8 +70,8 @@ export function SceneCall({ t, layout }: SceneProps) {
         </Pos>
         <Pos x={660} y={520} w={400}>
           <Show when={missed} y={10}>
-            <p className="text-sm text-white/60">
-              Normally that&apos;s a lost job. <span className="text-white">Not today.</span>
+            <p className="text-sm text-[#0e1726]/60 dark:text-white/60">
+              Normally that&apos;s a lost job. <span className="font-semibold text-[#0b1221] dark:text-white">Not today.</span>
             </p>
           </Show>
         </Pos>

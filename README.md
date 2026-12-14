@@ -89,6 +89,8 @@ content is in `src/content/v2.ts`. Every name, phone number and email is fiction
 **Nothing on `/v2` connects to a live system.** No calls, bookings, emails or publishes happen;
 the buttons that would do so show a "Demo only" message.
 
+V2 has its own light/dark toggle in its navbar. It shares the saved choice with Version 1, so a visitor's theme carries across both pages.
+
 V2 styles live in `src/app/v2/v2.css` and are scoped under `.v2`. The dashboard previews use
 the app's own tokens (`--color-app-*` in `globals.css`) and its Source Sans 3 typeface, and stay
 light in both themes.

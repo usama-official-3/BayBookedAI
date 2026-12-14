@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function VersionTwoPage() {
   return (
-    <div className={`v2 palette-fixed ${sourceSans.variable} min-h-dvh overflow-x-clip`}>
+    <div className={`v2 ${sourceSans.variable} min-h-dvh overflow-x-clip`}>
       <V2Nav />
       <main>
         <V2Hero />
