@@ -62,3 +62,42 @@ npm start
   smaller and pre-blurred (about 400 KB MP4).
 - The figures shown (+30%, $20K+, 500+) are carried over from the current page. Its footer notes
   that they are illustrative scenarios.
+
+## Version 2 — the cinematic product story (`/v2`)
+
+Version 1 (`/`) is unchanged apart from one link: **Explore Version 2** in the navbar
+(and in the Resources menu between 1024 and 1279 px, and in the mobile menu).
+
+`/v2` tells one call from start to finish, then lets visitors click around the product:
+
+1. **Story player** (`src/components/v2/story/`), six chapters on one clock:
+   customer calls → shop misses it → AI answers → the conversation → booked into a real
+   open slot → confirmation email and notification → the owner's dashboard updates.
+   - It plays muted visuals while on screen and pauses when scrolled away.
+   - **Sound is off until the visitor turns it on.** With sound on, the conversation follows
+     the audio clock, so the transcript stays in sync. Chapter 1 adds a soft ringback tone.
+   - Reduced-motion users see the finished dashboard as a still until they press play.
+   - The stage is drawn at a fixed design size (1180×640 wide, 420×760 tall) and scaled to fit.
+2. **Product explorer** (`src/components/v2/product-explorer.tsx`): Agent (voice catalog,
+   Play sample, answer mode, script, always-on rules), Calls (with recording and transcript),
+   Appointments (filters and detail tabs), Customers (search), Availability, Analytics.
+
+Labels, statuses, field names and email text mirror the real BayBookedAI app. All demo
+content is in `src/content/v2.ts`. Every name, phone number and email is fictional
+(`@example.com`, `555` numbers).
+
+**Nothing on `/v2` connects to a live system.** No calls, bookings, emails or publishes happen;
+the buttons that would do so show a "Demo only" message.
+
+V2 styles live in `src/app/v2/v2.css` and are scoped under `.v2`. The dashboard previews use
+the app's own tokens (`--color-app-*` in `globals.css`) and its Source Sans 3 typeface, and stay
+light in both themes.
+
+### V2 assets
+
+- `public/v2/welcome-banner.jpg`: the dashboard's own welcome banner, copied from the client's app.
+- `public/v2/demo-call.mp3`: the demo conversation, generated offline with the open-source
+  Kokoro-82M text-to-speech model (Apache-2.0). It is a synthetic stand-in, not the voice the
+  product uses on calls.
+- The Google "Play sample" clips load from Google's public Text-to-Speech documentation.
+  OpenAI and Amazon voices don't have public samples, so for those the button points to the dashboard.

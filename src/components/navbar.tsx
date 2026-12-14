@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -186,6 +187,17 @@ export function Navbar() {
                             ) : null}
                           </a>
                         ))}
+                        <Link
+                          href="/v2"
+                          role="menuitem"
+                          className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-canvas xl:hidden"
+                        >
+                          <span>
+                            <span className="block text-sm font-semibold text-ink-900">Explore Version 2</span>
+                            <span className="block text-xs text-slate-500">The interactive product story</span>
+                          </span>
+                          <Sparkles className="size-4 text-brand-600" aria-hidden />
+                        </Link>
                       </div>
                     </motion.div>
                   ) : null}
@@ -195,6 +207,13 @@ export function Navbar() {
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               <ThemeToggle />
+              <Link
+                href="/v2"
+                className="hidden h-11 items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-4 text-sm font-semibold text-brand-600 transition-colors hover:border-brand-500/40 md:inline-flex lg:hidden xl:inline-flex"
+              >
+                <Sparkles className="size-4" aria-hidden />
+                Explore Version 2
+              </Link>
               <a
                 href={CTA_LINKS.login}
                 className="hidden h-11 items-center rounded-full px-4 text-sm font-semibold text-ink-900 transition-colors hover:bg-ink-900/[0.04] sm:inline-flex"
@@ -337,6 +356,13 @@ export function Navbar() {
                 >
                   Book a Demo <ArrowRight className="size-4" aria-hidden />
                 </a>
+                <Link
+                  href="/v2"
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center justify-center gap-2 rounded-full border border-brand-100 bg-brand-50 text-sm font-semibold text-brand-600"
+                >
+                  <Sparkles className="size-4" aria-hidden /> Explore Version 2
+                </Link>
                 <a
                   href={CTA_LINKS.login}
                   onClick={() => setOpen(false)}

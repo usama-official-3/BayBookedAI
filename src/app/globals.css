@@ -35,6 +35,28 @@
   --color-mint-600: #059669;
   --color-amber-400: #fbbf24;
 
+  /* Real BayBookedAI dashboard tokens (used by the Version 2 product
+     previews only; never re-pointed by the dark theme). */
+  --color-app-bg: #f5f7fb;
+  --color-app-surface: #ffffff;
+  --color-app-surface2: #eef2f8;
+  --color-app-fg: #101827;
+  --color-app-muted: #5c6b80;
+  --color-app-line: #e3e8f1;
+  --color-app-primary: #3978f6;
+  --color-app-primary-hover: #2c68e0;
+  --color-app-sidebar: #07111f;
+  --color-app-ok-bg: #e5f6ee;
+  --color-app-ok: #0d6b45;
+  --color-app-warn-bg: #fff4df;
+  --color-app-warn: #7a4e0d;
+  --color-app-bad-bg: #fdecec;
+  --color-app-bad: #9f1d1d;
+  --color-app-info-bg: #e8f0fe;
+  --color-app-info: #1d4fb5;
+  --color-app-neutral-bg: #eef2f7;
+  --color-app-neutral: #3d4b60;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
 
@@ -146,6 +168,13 @@
   --color-brand-100: #dce8ff;
   --color-emerald-50: #ecfdf5;
   --color-mint-600: #059669;
+  --color-canvas: #f6f8fc;
+  --color-mist: #eef3fb;
+  --color-line: #e4e9f2;
+  --color-brand-600: #2459d1;
+  --color-violet-100: #ebe8ff;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
 }
 
 /* Theme switch: circular reveal from the toggle (View Transitions API) */
