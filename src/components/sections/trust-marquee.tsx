@@ -6,7 +6,7 @@ export function TrustMarquee() {
   const items = [...MARQUEE, ...MARQUEE];
 
   return (
-    <section aria-label="Highlights" className="relative border-y border-line bg-white py-7">
+    <section aria-label="Highlights" className="relative border-y border-line bg-surface py-7">
       <div className="group relative flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
         <ul className="flex shrink-0 items-center gap-8 pr-8 will-change-transform motion-safe:animate-marquee group-hover:[animation-play-state:paused]">
           {items.map((m, i) => (

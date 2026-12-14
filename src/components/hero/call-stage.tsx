@@ -77,14 +77,14 @@ export function CallStage() {
       />
 
       {/* ---------- Layer 1: workshop video frame ---------- */}
-      <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-[#e9eef8] shadow-[0_40px_90px_-40px_rgb(31_64_160/0.45)] ring-1 ring-ink-900/5">
+      <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-[#e9eef8] dark:bg-ink-800 shadow-[0_40px_90px_-40px_rgb(31_64_160/0.45)] ring-1 ring-ink-900/5">
         <StageVideo />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.5)_0%,rgb(238_244_255/0.38)_45%,rgb(47_111_237/0.22)_100%)]" />
-        <div className="absolute inset-0 rounded-[2rem] ring-1 ring-white/40 ring-inset" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.5)_0%,rgb(238_244_255/0.38)_45%,rgb(47_111_237/0.22)_100%)] dark:bg-[linear-gradient(180deg,rgb(7_13_26/0.6)_0%,rgb(11_18_34/0.45)_45%,rgb(47_111_237/0.28)_100%)]" />
+        <div className="absolute inset-0 rounded-[2rem] ring-1 ring-white/40 ring-inset dark:ring-white/10" />
       </div>
 
       {/* ---------- Layer 2: receptionist card ---------- */}
-      <div className="absolute top-[11%] right-[9%] bottom-[37%] left-[9%] overflow-hidden rounded-[1.5rem] border-[5px] sm:top-[8%] sm:right-[12%] sm:bottom-[25%] sm:left-[12%] border-white bg-white shadow-[0_30px_60px_-24px_rgb(11_18_33/0.5)]">
+      <div className="absolute top-[11%] right-[9%] bottom-[37%] left-[9%] overflow-hidden rounded-[1.5rem] border-[5px] sm:top-[8%] sm:right-[12%] sm:bottom-[25%] sm:left-[12%] border-surface bg-surface shadow-[0_30px_60px_-24px_rgb(11_18_33/0.5)]">
         <Image
           src="/images/receptionist.jpg"
           alt="BayBookedAI receptionist with a headset at an auto repair shop front desk"
@@ -93,8 +93,8 @@ export function CallStage() {
           sizes="(min-width: 1280px) 26rem, (min-width: 640px) 23rem, 70vw"
           className="object-cover object-[50%_28%]"
         />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-900/30 to-transparent" />
-        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[0.65rem] font-semibold text-ink-900 shadow-sm">
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/30 to-transparent" />
+        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-2.5 py-1 text-[0.65rem] font-semibold text-ink-900 shadow-sm">
           <span className={cn("size-1.5 rounded-full", t.inCall ? "bg-red-500 motion-safe:animate-blink" : "bg-mint-500")} />
           {t.inCall ? "On a call" : "Ready"}
         </span>

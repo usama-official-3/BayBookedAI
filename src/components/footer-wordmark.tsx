@@ -37,9 +37,9 @@ export function FooterWordmark() {
     >
       <defs>
         <linearGradient id="wm-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#dbe4f5" />
-          <stop offset="70%" stopColor="#eef2fb" />
-          <stop offset="100%" stopColor="#ffffff" />
+          <stop offset="0%" style={{ stopColor: "var(--wm-a)" }} />
+          <stop offset="70%" style={{ stopColor: "var(--wm-b)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--wm-c)" }} />
         </linearGradient>
         <linearGradient id="wm-stroke" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#6b5cff" />

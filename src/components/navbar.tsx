@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { CTA_LINKS, NAV_LINKS, RESOURCE_LINKS } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -119,7 +120,7 @@ export function Navbar() {
             className={cn(
               "mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-full border pr-2 pl-4 transition-[background-color,border-color,box-shadow] duration-500 sm:pl-5 2xl:max-w-[88rem]",
               scrolled
-                ? "border-line/80 bg-white/85 shadow-[0_10px_30px_-14px_rgb(16_24_40/0.25)] backdrop-blur-md"
+                ? "border-line/80 bg-surface/85 shadow-[0_10px_30px_-14px_rgb(16_24_40/0.25)] backdrop-blur-md"
                 : "border-transparent bg-transparent",
             )}
           >
@@ -193,6 +194,7 @@ export function Navbar() {
             </nav>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
+              <ThemeToggle />
               <a
                 href={CTA_LINKS.login}
                 className="hidden h-11 items-center rounded-full px-4 text-sm font-semibold text-ink-900 transition-colors hover:bg-ink-900/[0.04] sm:inline-flex"
@@ -201,7 +203,7 @@ export function Navbar() {
               </a>
               <a
                 href={CTA_LINKS.bookDemo}
-                className="hidden h-11 items-center gap-1.5 rounded-full bg-ink-900 px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgb(11_18_33/0.6)] transition-transform duration-300 hover:-translate-y-0.5 sm:inline-flex"
+                className="hidden h-11 items-center gap-1.5 rounded-full bg-ink-950 px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgb(11_18_33/0.6)] dark:bg-white dark:text-ink-950 transition-transform duration-300 hover:-translate-y-0.5 sm:inline-flex"
               >
                 Book a Demo
                 <ArrowRight className="size-4" aria-hidden />
@@ -209,7 +211,7 @@ export function Navbar() {
               <button
                 ref={toggleRef}
                 type="button"
-                className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink-900 shadow-[0_1px_2px_rgb(16_24_40/0.06)] transition-colors hover:bg-canvas lg:hidden"
+                className="grid size-11 place-items-center rounded-full border border-line bg-surface text-ink-900 shadow-[0_1px_2px_rgb(16_24_40/0.06)] transition-colors hover:bg-canvas lg:hidden"
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
                 aria-controls="mobile-drawer"
@@ -230,7 +232,7 @@ export function Navbar() {
               type="button"
               aria-label="Close menu"
               tabIndex={-1}
-              className="absolute inset-0 bg-ink-900/40"
+              className="absolute inset-0 bg-ink-950/50"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -246,7 +248,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 380, damping: 38, mass: 0.9 }}
-              className="absolute inset-y-0 right-0 flex h-dvh w-[86vw] max-w-[24rem] flex-col bg-white shadow-[-24px_0_60px_-20px_rgb(16_24_40/0.35)]"
+              className="absolute inset-y-0 right-0 flex h-dvh w-[86vw] max-w-[24rem] flex-col bg-surface shadow-[-24px_0_60px_-20px_rgb(16_24_40/0.35)]"
             >
               <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line px-5">
                 <a href="#top" onClick={() => setOpen(false)} aria-label="BayBookedAI home">
@@ -307,7 +309,7 @@ export function Navbar() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.5, ease: EASE }}
-                  className="mx-3 mt-5 rounded-2xl border border-brand-100 bg-[linear-gradient(140deg,#eef4ff,#f5f3ff)] p-4"
+                  className="mx-3 mt-5 rounded-2xl border border-brand-100 bg-[linear-gradient(140deg,#eef4ff,#f5f3ff)] p-4 dark:bg-[linear-gradient(140deg,#12224a,#1b1944)]"
                 >
                   <p className="flex items-center gap-2 text-sm font-semibold text-ink-900">
                     <span className="relative flex size-2">

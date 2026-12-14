@@ -24,12 +24,17 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
-  colorScheme: "light",
 };
+
+/* Runs before first paint so a saved dark choice never flashes light. */
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark"){var d=document.documentElement;d.classList.add("dark");d.style.colorScheme="dark";document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0b1222")})}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${sora.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh overflow-x-clip">{children}</body>
     </html>
   );

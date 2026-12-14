@@ -57,7 +57,7 @@ export function Faq() {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, delay: i * 0.05, ease: EASE }}
                 className={cn(
-                  "overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-500",
+                  "overflow-hidden rounded-2xl border bg-surface transition-[border-color,box-shadow] duration-500",
                   isOpen
                     ? "border-brand-200 shadow-[0_18px_44px_-24px_rgb(47_111_237/0.45)]"
                     : "border-line shadow-[0_1px_2px_rgb(16_24_40/0.04)] hover:border-brand-100",

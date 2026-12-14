@@ -40,7 +40,7 @@ export function SecondaryButton({ href, children, className, size = "md", onClic
       href={href}
       onClick={onClick}
       className={cn(
-        "group inline-flex items-center justify-center gap-3 rounded-full border border-line bg-white font-semibold whitespace-nowrap text-ink-900",
+        "group inline-flex items-center justify-center gap-3 rounded-full border border-line bg-surface font-semibold whitespace-nowrap text-ink-900",
         "shadow-[0_1px_2px_rgb(16_24_40/0.05)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_10px_24px_-12px_rgb(16_24_40/0.25)]",
         size === "lg" ? "h-14 px-7 text-base" : "h-11 px-5 text-sm",
         className,

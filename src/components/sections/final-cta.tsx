@@ -124,7 +124,7 @@ export function FinalCta() {
             className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,rgb(143_180_255/0.95)_50deg,transparent_110deg,transparent_180deg,rgb(167_139_250/0.9)_230deg,transparent_290deg)] motion-safe:animate-[spin_9s_linear_infinite]"
             aria-hidden
           />
-          <div className="relative isolate overflow-hidden rounded-[calc(2rem-1px)] bg-ink-900 sm:rounded-[calc(2.25rem-1px)]">
+          <div className="palette-fixed relative isolate overflow-hidden rounded-[calc(2rem-1px)] bg-ink-900 sm:rounded-[calc(2.25rem-1px)]">
             <CarScene />
 
             {/* soft glow behind the text */}

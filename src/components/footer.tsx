@@ -4,7 +4,7 @@ import { APP_URL, FOOTER } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="cv-auto relative overflow-hidden border-t border-line bg-white">
+    <footer className="cv-auto relative overflow-hidden border-t border-line bg-surface">
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 pt-16 pb-10 sm:grid-cols-3 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)] 2xl:max-w-[88rem]">
         <div className="col-span-2 sm:col-span-3 md:col-span-1">
           <Logo size={36} className="text-lg" />

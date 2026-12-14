@@ -12,10 +12,10 @@ export function Proof() {
   const words = TESTIMONIAL.quote.split(" ");
 
   return (
-    <section aria-labelledby="proof-heading" className="cv-auto relative bg-white py-24 sm:py-32">
+    <section aria-labelledby="proof-heading" className="cv-auto relative bg-surface py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 2xl:max-w-[88rem]">
         <Reveal>
-          <div className="ring-gradient relative overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#ffffff_0%,#f5f8ff_55%,#f3f1ff_100%)] p-6 shadow-[var(--shadow-card)] sm:p-10 lg:p-14">
+          <div className="ring-gradient relative overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#ffffff_0%,#f5f8ff_55%,#f3f1ff_100%)] p-6 dark:bg-[linear-gradient(150deg,#0f1930_0%,#0c1527_55%,#15143a_100%)] shadow-[var(--shadow-card)] sm:p-10 lg:p-14">
             <div
               className="pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(107_92_255/0.14),transparent)]"
               aria-hidden
@@ -30,7 +30,7 @@ export function Proof() {
               <figure className="mx-auto flex flex-col items-center lg:mx-0 lg:items-start">
                 <div className="relative">
                   <div className="absolute -inset-1.5 rounded-[1.8rem] bg-[linear-gradient(140deg,#6b5cff,#2f6fed,#0ea5e9)]" aria-hidden />
-                  <div className="relative size-40 overflow-hidden rounded-[1.6rem] border-4 border-white sm:size-48 lg:size-56">
+                  <div className="relative size-40 overflow-hidden rounded-[1.6rem] border-4 border-surface sm:size-48 lg:size-56">
                     <Image
                       src={TESTIMONIAL.image}
                       alt={`${TESTIMONIAL.name}, ${TESTIMONIAL.role}`}

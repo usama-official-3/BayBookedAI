@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode is class-based: <html class="dark"> (set by the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------
    BayBookedAI — Premium landing (v2, light)
    Crisp white surfaces, soft layered shadows, brand blue/violet accents.
@@ -12,6 +15,7 @@
   --color-ink-800: #151e33;
   --color-ink-700: #27324a;
 
+  --color-surface: #ffffff;
   --color-canvas: #f6f8fc;
   --color-mist: #eef3fb;
   --color-line: #e4e9f2;
@@ -78,10 +82,81 @@
 
 :root {
   color-scheme: light;
+  --dot: rgb(15 23 42 / 0.09);
+  --float-bg: rgb(255 255 255 / 0.96);
+  --float-border: rgb(255 255 255 / 0.9);
+  --wm-a: #dbe4f5;
+  --wm-b: #eef2fb;
+  --wm-c: #ffffff;
+}
+
+/* ---------- Dark theme: the same tokens, re-pointed ---------- */
+.dark {
+  color-scheme: dark;
+  --color-surface: #0b1222;
+  --color-canvas: #070d1a;
+  --color-mist: #111a2e;
+  --color-line: #1e2a42;
+  --color-ink-900: #eef2fb;
+
+  --color-slate-50: #111a2d;
+  --color-slate-100: #17223a;
+  --color-slate-200: #243049;
+  --color-slate-300: #3a4760;
+  --color-slate-400: #7d8aa3;
+  --color-slate-500: #98a5bb;
+  --color-slate-600: #b2bdd0;
+  --color-slate-700: #cdd6e4;
+
+  --color-brand-50: #12224a;
+  --color-brand-100: #1d3366;
+  --color-brand-600: #9dbbff;
+  --color-violet-100: #231f4d;
+  --color-emerald-50: #0d2b25;
+  --color-amber-50: #2e2410;
+  --color-amber-100: #4a3a16;
+  --color-mint-600: #34d399;
+
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 18px 40px -22px rgb(0 0 0 / 0.75);
+  --shadow-float: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 60px -24px rgb(0 0 0 / 0.85);
+  --shadow-glow: 0 10px 34px -8px rgb(47 111 237 / 0.7);
+
+  --dot: rgb(148 163 184 / 0.11);
+  --float-bg: rgb(17 26 45 / 0.94);
+  --float-border: rgb(255 255 255 / 0.08);
+  --wm-a: #1b2846;
+  --wm-b: #121c33;
+  --wm-c: #0b1222;
+}
+
+/* Areas that are dark by design (the Book a Demo card) keep the light
+   palette's tokens in both themes. */
+.dark .palette-fixed {
+  --color-surface: #ffffff;
+  --color-ink-900: #0b1221;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce8ff;
+  --color-emerald-50: #ecfdf5;
+  --color-mint-600: #059669;
+}
+
+/* Theme switch: circular reveal from the toggle (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 html {
-  background: #ffffff;
+  background: var(--color-surface);
   overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
@@ -97,7 +172,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-surface);
   color: var(--color-ink-900);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -119,9 +194,9 @@ body {
   font-family: var(--font-display);
 }
 
-/* Brand gradient text (light-background safe contrast) */
+/* Brand gradient text (light-background safe contrast; brighter in dark) */
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #2f6fed 0%, #6b5cff 35%, #0ea5e9 70%, #2f6fed 100%);
+  background-image: var(--text-gradient, linear-gradient(100deg, #2f6fed 0%, #6b5cff 35%, #0ea5e9 70%, #2f6fed 100%));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -130,21 +205,21 @@ body {
 
 /* Bright card surface */
 @utility card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   box-shadow: var(--shadow-card);
 }
 
 /* Floating UI card used on top of imagery (no backdrop blur = cheap) */
 @utility float-card {
-  background: rgb(255 255 255 / 0.96);
-  border: 1px solid rgb(255 255 255 / 0.9);
+  background: var(--float-bg);
+  border: 1px solid var(--float-border);
   box-shadow: var(--shadow-float);
 }
 
 /* Faint dotted grid that fades out at the edges */
 @utility bg-dots {
-  background-image: radial-gradient(rgb(15 23 42 / 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 25%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 25%, transparent 75%);
@@ -156,7 +231,7 @@ body {
     radial-gradient(50% 55% at 88% 12%, rgb(107 92 255 / 0.14), transparent 70%),
     radial-gradient(45% 50% at 8% 30%, rgb(14 165 233 / 0.12), transparent 70%),
     radial-gradient(60% 50% at 55% 100%, rgb(47 111 237 / 0.1), transparent 70%),
-    #f6f8fc;
+    var(--color-canvas);
 }
 
 /* Gradient hairline border via mask (static) */
@@ -168,7 +243,7 @@ body {
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(140deg, rgb(47 111 237 / 0.45), rgb(107 92 255 / 0.15) 40%, rgb(228 233 242 / 0.9) 60%, rgb(14 165 233 / 0.35));
+    background: linear-gradient(140deg, rgb(47 111 237 / 0.45), rgb(107 92 255 / 0.15) 40%, var(--color-line) 60%, rgb(14 165 233 / 0.35));
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
@@ -275,4 +350,16 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ---------- Dark theme tweaks for the decorative utilities ---------- */
+.dark {
+  --text-gradient: linear-gradient(100deg, #6b9bff 0%, #9d8fff 35%, #38bdf8 70%, #6b9bff 100%);
+}
+.dark .bg-mesh {
+  background:
+    radial-gradient(50% 55% at 88% 12%, rgb(107 92 255 / 0.2), transparent 70%),
+    radial-gradient(45% 50% at 8% 30%, rgb(14 165 233 / 0.14), transparent 70%),
+    radial-gradient(60% 50% at 55% 100%, rgb(47 111 237 / 0.16), transparent 70%),
+    var(--color-canvas);
 }

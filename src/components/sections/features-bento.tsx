@@ -32,7 +32,7 @@ function CardHeader({
 }) {
   return (
     <div>
-      <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(140deg,#eef4ff,#f1efff)] ring-1 ring-brand-100">
+      <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(140deg,#eef4ff,#f1efff)] ring-1 ring-brand-100 dark:bg-[linear-gradient(140deg,#12224a,#1d1a48)]">
         <Icon className="size-5 text-brand-500" strokeWidth={2} aria-hidden />
       </span>
       <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-ink-900 sm:text-[1.35rem]">{title}</h3>
@@ -183,7 +183,7 @@ function OrbitVisual() {
   return (
     <div className="relative mx-auto mt-6 grid size-44 place-items-center sm:size-48">
       <span className="absolute inset-0 rounded-full border border-dashed border-slate-200" />
-      <span className="absolute inset-6 rounded-full bg-[radial-gradient(circle,#eef4ff,transparent_70%)]" />
+      <span className="absolute inset-6 rounded-full bg-[radial-gradient(circle,#eef4ff,transparent_70%)] dark:bg-[radial-gradient(circle,rgb(47_111_237/0.2),transparent_70%)]" />
       <div className="absolute inset-0 motion-safe:animate-orbit">
         <span className="absolute -top-3.5 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-amber-50 text-amber-500 shadow-[0_4px_14px_-2px_rgb(251_191_36/0.6)] ring-1 ring-amber-100">
           <Sun className="size-4" aria-hidden />
@@ -240,7 +240,7 @@ function InsightsVisual() {
     <div className="mt-6 flex items-center gap-5">
       <div className="relative grid size-24 shrink-0 place-items-center">
         <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
-          <circle cx="40" cy="40" r={r} fill="none" stroke="#eef3fb" strokeWidth="7" />
+          <circle cx="40" cy="40" r={r} fill="none" stroke="var(--color-mist)" strokeWidth="7" />
           <motion.circle
             cx="40"
             cy="40"

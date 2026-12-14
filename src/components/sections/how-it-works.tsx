@@ -22,7 +22,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 function ForwardVisual() {
   return (
     <div className="relative flex h-full items-center justify-between gap-2 px-0.5 sm:gap-3 sm:px-1">
-      <div className="rounded-xl border border-line bg-white px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-[0_1px_2px_rgb(16_24_40/0.05)]">
+      <div className="rounded-xl border border-line bg-surface px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-[0_1px_2px_rgb(16_24_40/0.05)]">
         <p className="text-[0.6rem] font-semibold tracking-wider text-slate-400 uppercase">Shop line</p>
         <p className="font-display text-[0.8rem] font-bold whitespace-nowrap text-ink-900 sm:text-sm">(555) 010-2048</p>
       </div>
@@ -44,7 +44,7 @@ function HandleVisual() {
         <Headphones className="size-3.5" aria-hidden />
         What&apos;s the year, make &amp; model?
       </div>
-      <div className="self-end rounded-2xl rounded-br-md bg-white px-3 py-1.5 text-xs text-ink-900 shadow-[0_1px_2px_rgb(16_24_40/0.06)] ring-1 ring-line">
+      <div className="self-end rounded-2xl rounded-br-md bg-surface px-3 py-1.5 text-xs text-ink-900 shadow-[0_1px_2px_rgb(16_24_40/0.06)] ring-1 ring-line">
         2019 Toyota Camry
       </div>
       <Waveform bars={22} className="mt-1 h-5 self-center" />
@@ -70,7 +70,7 @@ function ControlVisual() {
           />
         ))}
       </div>
-      <div className="flex flex-col gap-1 rounded-xl border border-line bg-white px-3 py-2.5 shadow-[0_1px_2px_rgb(16_24_40/0.05)]">
+      <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface px-3 py-2.5 shadow-[0_1px_2px_rgb(16_24_40/0.05)]">
         <span className="inline-flex items-center gap-1.5 text-[0.65rem] text-slate-500">
           <CalendarCheck className="size-3 text-mint-600" aria-hidden /> Booked
         </span>
@@ -95,7 +95,7 @@ export function HowItWorks() {
   const scaleLine = reduce ? 1 : progress;
 
   return (
-    <section id="how-it-works" aria-labelledby="how-heading" className="relative overflow-x-clip bg-white py-24 sm:py-32">
+    <section id="how-it-works" aria-labelledby="how-heading" className="relative overflow-x-clip bg-surface py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 2xl:max-w-[88rem]">
         <SectionHeading
           id="how-heading"
@@ -141,7 +141,7 @@ export function HowItWorks() {
                 >
                   {/* Step node */}
                   <div className="absolute top-3 left-0 hidden sm:block lg:static lg:mb-7 lg:flex lg:justify-center">
-                    <span className="relative grid size-[3.3rem] place-items-center rounded-2xl border border-line bg-white shadow-[0_0_0_6px_#fff,var(--shadow-card)] sm:size-[4.4rem] lg:size-[4.5rem]">
+                    <span className="relative grid size-[3.3rem] place-items-center rounded-2xl border border-line bg-surface shadow-[0_0_0_6px_var(--color-surface),var(--shadow-card)] sm:size-[4.4rem] lg:size-[4.5rem]">
                       <Icon className="size-5 text-brand-500 sm:size-6" aria-hidden />
                       <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-[linear-gradient(135deg,#6b5cff,#2f6fed)] text-[0.62rem] font-bold text-white shadow-[var(--shadow-glow)]">
                         {i + 1}
@@ -162,7 +162,7 @@ export function HowItWorks() {
                       </span>
                     </div>
                     <p className="mt-2.5 text-[0.95rem] leading-relaxed text-slate-600">{step.body}</p>
-                    <div className="mt-5 h-28 rounded-2xl sm:mt-6 bg-[linear-gradient(160deg,#f6f8fc,#eef3fb)] p-3 ring-1 ring-line/70">
+                    <div className="mt-5 h-28 rounded-2xl sm:mt-6 bg-[linear-gradient(160deg,var(--color-canvas),var(--color-mist))] p-3 ring-1 ring-line/70">
                       <Visual />
                     </div>
                     <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-mint-600">

@@ -59,14 +59,14 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-heading" className="bg-mesh relative isolate overflow-hidden">
       <div className="bg-dots absolute inset-0 -z-10" aria-hidden />
       {/* fade into the next (white) section */}
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-white" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-surface" aria-hidden />
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pt-28 pb-20 sm:px-8 sm:pt-32 lg:min-h-[100svh] lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-32 lg:pb-20 2xl:max-w-[88rem]">
         {/* ---------- Copy ---------- */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <motion.p
             {...fadeUp(0.1)}
-            className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-white py-1.5 pr-3.5 pl-1.5 text-left text-[0.74rem] leading-tight font-medium text-slate-700 sm:gap-2.5 sm:pr-4 shadow-[0_1px_2px_rgb(16_24_40/0.05)] sm:text-sm"
+            className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface py-1.5 pr-3.5 pl-1.5 text-left text-[0.74rem] leading-tight font-medium text-slate-700 sm:gap-2.5 sm:pr-4 shadow-[0_1px_2px_rgb(16_24_40/0.05)] sm:text-sm"
           >
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-mint-500/10 px-2.5 py-1 text-[0.66rem] font-bold tracking-wider whitespace-nowrap text-mint-600 uppercase">
               <span className="relative flex size-1.5">
@@ -105,7 +105,7 @@ export function Hero() {
               return (
                 <li
                   key={label}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[0.8rem] font-medium text-slate-700 shadow-[0_1px_2px_rgb(16_24_40/0.04)] sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[0.8rem] font-medium text-slate-700 shadow-[0_1px_2px_rgb(16_24_40/0.04)] sm:text-sm"
                 >
                   <span className="grid size-5 place-items-center rounded-full bg-brand-50">
                     <Icon className="size-3 text-brand-500" strokeWidth={2.5} aria-hidden />
@@ -125,7 +125,7 @@ export function Hero() {
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
             </PrimaryButton>
             <SecondaryButton href={CTA_LINKS.watch} size="lg" className="pl-2.5">
-              <span className="relative grid size-9 place-items-center rounded-full bg-ink-900 text-white">
+              <span className="relative grid size-9 place-items-center rounded-full bg-ink-950 text-white dark:bg-brand-500">
                 <span className="absolute inset-0 rounded-full bg-brand-500/25 motion-safe:animate-ring" />
                 <Play className="relative ml-0.5 size-3 fill-current" aria-hidden />
               </span>
@@ -139,7 +139,7 @@ export function Hero() {
               {AVATARS.map((a) => (
                 <span
                   key={a.i}
-                  className={`grid size-10 place-items-center rounded-full border-2 border-white bg-gradient-to-br ${a.c} text-[0.7rem] font-bold text-white shadow-sm`}
+                  className={`grid size-10 place-items-center rounded-full border-2 border-surface bg-gradient-to-br ${a.c} text-[0.7rem] font-bold text-white shadow-sm`}
                 >
                   {a.i}
                 </span>
