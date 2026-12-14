@@ -68,7 +68,18 @@ npm start
 Version 1 (`/`) is unchanged apart from one link: **Explore Version 2** in the navbar
 (and in the Resources menu between 1024 and 1279 px, and in the mobile menu).
 
-`/v2` tells one call from start to finish, then lets visitors click around the product:
+`/v2` opens with **"After hours"**, a short cinematic film in the hero
+(`src/components/v2/film/`, script and timing in `src/content/film.ts`). It runs about 44 seconds:
+the shop is closed → Mike calls → missed → forwarded → the AI answers → details collected →
+slot picked → confirmed → email → the owner is notified → taglines.
+It is built in code, not a video file, so it stays sharp and has a portrait layout on phones. It plays
+silently while on screen; **Play with sound** adds the voices, a ring, soft chimes and a quiet
+synthesized pad (`public/v2/film.mp3`). Under it, six beats light up as the film reaches them.
+
+After the film come "What happens when you can't pick up?" (without vs. with), the full call, a
+features grid, the product explorer and the closing call to action.
+
+The full call is the six-chapter story player:
 
 1. **Story player** (`src/components/v2/story/`), six chapters on one clock:
    customer calls → shop misses it → AI answers → the conversation → booked into a real
@@ -98,6 +109,8 @@ light in both themes.
 ### V2 assets
 
 - `public/v2/welcome-banner.jpg`: the dashboard's own welcome banner, copied from the client's app.
+- `public/v2/film.mp3`: the film soundtrack. Voices are Kokoro-82M (Apache-2.0); the ring,
+  chimes and pad are synthesized for this page.
 - `public/v2/demo-call.mp3`: the demo conversation, generated offline with the open-source
   Kokoro-82M text-to-speech model (Apache-2.0). It is a synthetic stand-in, not the voice the
   product uses on calls.

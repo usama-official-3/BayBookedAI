@@ -102,12 +102,61 @@
   scrollbar-color: rgb(16 24 39 / 0.18) transparent;
 }
 
+/* ---------- The "After hours" film ---------- */
+.v2 .v2-film-bar {
+  animation-name: v2-film-bar;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  transform-origin: center;
+}
+@keyframes v2-film-bar {
+  from { transform: scaleY(0.12); }
+  to { transform: scaleY(1); }
+}
+.v2 .v2-film-push {
+  animation: v2-film-push 9s ease-out forwards;
+}
+@keyframes v2-film-push {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12) translate3d(-1%, 0, 0); }
+}
+.v2 .v2-film-vignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+
+/* Rotating light around the "with BayBookedAI" card */
+@property --v2-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.v2 .v2-glow-border {
+  background: conic-gradient(from var(--v2-angle), transparent 0deg, #3978f6 70deg, #a78bfa 140deg, transparent 220deg, transparent 360deg);
+  animation: v2-spin 6s linear infinite;
+}
+@keyframes v2-spin {
+  to { --v2-angle: 360deg; }
+}
+
+/* Spotlight that follows the pointer on feature cards */
+.v2 .v2-spot {
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(57 120 246 / 0.12), transparent 60%);
+}
+.dark .v2 .v2-spot {
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(122 165 255 / 0.14), transparent 60%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v2 .v2-kenburns,
   .v2 .v2-pulse,
   .v2 .v2-shake,
   .v2 .v2-blink,
-  .v2 .v2-dash {
+  .v2 .v2-dash,
+  .v2 .v2-film-bar,
+  .v2 .v2-film-push,
+  .v2 .v2-glow-border {
     animation: none;
   }
 }
