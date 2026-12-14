@@ -60,7 +60,7 @@ export function V2Compare() {
         </h2>
       </InView>
 
-      <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
+      <div className="mx-auto mt-12 grid max-w-[76rem] gap-5 md:grid-cols-2">
         <InView>
           <div className="h-full rounded-[1.6rem] border border-[#0e1726]/[0.08] bg-white/70 p-7 dark:border-white/[0.07] dark:bg-white/[0.02]">
             <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.14em] text-[#0e1726]/45 uppercase dark:text-white/40">
@@ -171,7 +171,7 @@ export function V2Features() {
         </p>
       </InView>
 
-      <div className="mx-auto mt-12 grid max-w-6xl gap-4 md:grid-cols-6">
+      <div className="mx-auto mt-12 grid max-w-[76rem] gap-4 md:grid-cols-6">
         <InView className="md:col-span-4">
           <Spot>
             <CardHead icon={MoonStar} title="Answers when you can't" body="Staff first, AI only when nobody picks up — or just after hours, or every call. Switch it any time." />

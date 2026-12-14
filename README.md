@@ -69,13 +69,16 @@ Version 1 (`/`) is unchanged apart from one link: **Explore Version 2** in the n
 (and in the Resources menu between 1024 and 1279 px, and in the mobile menu).
 
 `/v2` opens with **"After hours"**, a short cinematic film that fills the whole first screen
-(`src/components/v2/film/`, script and timing in `src/content/film.ts`). It runs about 44 seconds:
-the shop is closed → Mike calls → missed → forwarded → the AI answers → details collected →
-slot picked → confirmed → email → the owner is notified → taglines.
-It is built in code, not a video file, so it stays sharp and has a portrait layout on phones. It plays
+(`src/components/v2/film/`, script and timing in `src/content/film.ts`). It runs about 47 seconds:
+Mike calls from his car → the closed shop's phone rings with no answer → "No answer. BayBookedAI
+picks up." (the call forwards to Sarah, the AI receptionist) → details collected → slot picked →
+confirmed → confirmation email → next morning the team finds the booking on today's schedule → taglines.
+Real stock footage (Mike in his car, the mechanic the next morning) sits behind the story; the cards,
+captions and phone are built in code, so they stay sharp, and phones get a portrait layout. It plays
 silently while on screen; **Play with sound** adds the voices, a ring, soft chimes and a quiet
-synthesized pad (`public/v2/film.mp3`). The backdrop fills the screen edge to edge; the story content is
-scaled to fit and centred above the controls, so nothing is hidden under the navbar.
+synthesized pad (`public/v2/film.mp3`). The footage fills the screen edge to edge; in the wide
+layout the story's side margins line up with the navbar's content edges, and every section below
+uses the same width as the navbar.
 
 After the film come "What happens when you can't pick up?" (without vs. with), the full call, a
 features grid, the product explorer and the closing call to action.
@@ -110,6 +113,11 @@ light in both themes.
 ### V2 assets
 
 - `public/v2/welcome-banner.jpg`: the dashboard's own welcome banner, copied from the client's app.
+- `public/v2/film-caller.mp4` / `film-caller.jpg`: "Young man on a car talking on cell phone"
+  (Mixkit #36050) and `public/v2/film-morning.mp4` / `film-morning.jpg`: "Mechanic checking a car
+  motor" (Mixkit #24193). Both are from https://mixkit.co under the Mixkit Stock Video Free License
+  (free for commercial use, no attribution required); trimmed to 10 seconds, colour-graded and
+  re-encoded without sound.
 - `public/v2/film.mp3`: the film soundtrack. Voices are Kokoro-82M (Apache-2.0); the ring,
   chimes and pad are synthesized for this page.
 - `public/v2/demo-call.mp3`: the demo conversation, generated offline with the open-source

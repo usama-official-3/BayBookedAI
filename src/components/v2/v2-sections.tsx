@@ -94,7 +94,7 @@ export function V2Cta() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(140deg,#0e1d3d,#0a1226_55%,#1a1640)] px-6 py-14 text-center sm:px-12 sm:py-20">
+        className="relative mx-auto max-w-[76rem] overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(140deg,#0e1d3d,#0a1226_55%,#1a1640)] px-6 py-14 text-center sm:px-12 sm:py-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_0%,rgb(57_120_246/0.35),transparent_70%)]" aria-hidden />
         <div className="v2-grain" />
         <div className="relative">
@@ -121,7 +121,7 @@ export function V2Cta() {
 export function V2Footer() {
   return (
     <footer className="border-t border-[#0e1726]/[0.06] px-5 py-10 sm:px-8 dark:border-white/[0.06]">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-[13px] text-[#0e1726]/50 sm:flex-row dark:text-white/45">
+      <div className="mx-auto flex max-w-[76rem] flex-col items-center justify-between gap-4 text-[13px] text-[#0e1726]/50 sm:flex-row dark:text-white/45">
         <ThemedLogo size={26} className="text-[15px]" />
         <p className="text-center">All names, phone numbers, emails and calls on this page are fictional demo data. Nothing is sent or booked.</p>
         <Link href="/" className="font-semibold text-[#0e1726]/70 hover:text-[#0e1726] dark:text-white/70 dark:hover:text-white">

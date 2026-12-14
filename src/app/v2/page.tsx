@@ -33,7 +33,7 @@ export default function VersionTwoPage() {
             title="Now hear the whole conversation."
             body="The film shows the highlights. Here's the same call in full — from the missed ring to the owner's dashboard. Turn the sound on and the transcript follows along."
           />
-          <InView className="mx-auto mt-12 max-w-[1180px]">
+          <InView className="mx-auto mt-12 max-w-[76rem]">
             <StoryPlayer />
           </InView>
         </section>
@@ -46,7 +46,7 @@ export default function VersionTwoPage() {
             title="Click around the real dashboard."
             body="Pick a voice, browse calls and appointments, check availability and analytics. Every screen mirrors the BayBookedAI app — with demo data."
           />
-          <InView className="mx-auto mt-10 max-w-[1180px]">
+          <InView className="mx-auto mt-10 max-w-[76rem]">
             <ProductExplorer />
           </InView>
         </section>

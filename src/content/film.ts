@@ -17,7 +17,7 @@ export type FilmSceneId =
   | "slot"
   | "confirmed"
   | "email"
-  | "alert"
+  | "morning"
   | "tagline"
   | "end";
 
@@ -31,12 +31,12 @@ export const FILM_SCENES: { id: FilmSceneId; start: number }[] = [
   { id: "slot", start: 21.6 },
   { id: "confirmed", start: 26.2 },
   { id: "email", start: 29.6 },
-  { id: "alert", start: 32.6 },
-  { id: "tagline", start: 35.6 },
-  { id: "end", start: 40.6 },
+  { id: "morning", start: 32.6 },
+  { id: "tagline", start: 38.6 },
+  { id: "end", start: 43.6 },
 ];
 
-export const FILM_DURATION = 43.6;
+export const FILM_DURATION = 46.6;
 
 /** Spoken lines and when they start; `end` comes from the generated audio. */
 export const FILM_LINES = [
@@ -50,10 +50,10 @@ export const FILM_LINES = [
 
 /** The beats shown under the film; each lights up as the film reaches it. */
 export const FILM_BEATS = [
-  { label: "Customer calls", at: 3.6 },
+  { label: "Customer calls", at: 0.4 },
   { label: "Shop misses it", at: 7.4 },
-  { label: "AI answers", at: 11.0 },
+  { label: "BayBookedAI picks up", at: 9.0 },
   { label: "Appointment booked", at: 21.6 },
   { label: "Confirmation sent", at: 29.6 },
-  { label: "Owner notified", at: 32.6 },
+  { label: "Team follows up next morning", at: 32.6 },
 ] as const;
