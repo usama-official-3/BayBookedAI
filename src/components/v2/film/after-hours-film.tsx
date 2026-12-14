@@ -152,7 +152,7 @@ const Backdrop = memo(function Backdrop({ id, playing }: { id: FilmSceneId; play
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#050b18]">
       <motion.div className="absolute inset-0" initial={false} animate={{ opacity: bg === "night" ? 1 : 0 }} transition={{ duration: 1 }}>
-        <Image src="/images/shop-night.jpg" alt="" fill sizes="1280px" className={cn("object-cover", id === "tagline" ? "scale-110 blur-[2px]" : "v2-film-push")} />
+        <Image src="/images/shop-night.jpg" alt="" fill priority sizes="100vw" className={cn("object-cover", id === "tagline" ? "scale-110 blur-[2px]" : "v2-film-push")} />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(5_11_24/0.85)_0%,rgb(5_11_24/0.45)_55%,rgb(5_11_24/0.2)_100%)]" />
       </motion.div>
       <motion.div className="absolute inset-0" initial={false} animate={{ opacity: bg === "workshop" ? 1 : 0 }} transition={{ duration: 1 }}>
@@ -327,11 +327,11 @@ function CallHeader({ time, layout }: { time: number; layout: Layout }) {
   );
 }
 
-function Field({ label, value, show }: { label: string; value: string; show: boolean }) {
+function Field({ label, value, show, compact }: { label: string; value: string; show: boolean; compact?: boolean }) {
   return (
-    <Reveal when={show} className="border-b border-white/12 pb-3">
-      <p className="text-[13px] text-[#7dd3fc]">{label}</p>
-      <p className="mt-0.5 text-[1.3rem] font-medium text-white">{value}</p>
+    <Reveal when={show} className={cn("border-b border-white/12", compact ? "pb-2" : "pb-3")}>
+      <p className={cn("text-[#7dd3fc]", compact ? "text-[11.5px]" : "text-[13px]")}>{label}</p>
+      <p className={cn("mt-0.5 font-medium text-white", compact ? "text-[1.02rem]" : "text-[1.3rem]")}>{value}</p>
     </Reveal>
   );
 }
@@ -363,7 +363,7 @@ function CallScene({ id, time, layout }: { id: FilmSceneId; time: number; layout
           </motion.div>
         ) : id === "collect" ? (
           <motion.div key="collect" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-            <div className={cn("absolute flex flex-col items-center", wide ? "top-[150px] left-[120px] w-[420px]" : "top-[96px] inset-x-0")}>
+            <div className={cn("absolute flex flex-col items-center", wide ? "top-[150px] left-[120px] w-[420px]" : "top-[80px] inset-x-0")}>
               <div className={cn("relative grid place-items-center", wide ? "size-52" : "size-28")}>
                 <span className="absolute inset-0 rounded-full bg-[#2f6fed]/15 blur-2xl" />
                 <span className="absolute inset-0 rounded-full border border-white/10" />
@@ -375,11 +375,11 @@ function CallScene({ id, time, layout }: { id: FilmSceneId; time: number; layout
               <BigWave active={callerTalking} bars={wide ? 48 : 30} height={wide ? 46 : 28} tone="#e2e8f0" className="mt-4" />
               <p className="mt-1 text-[12px] text-[#7dd3fc]">{callerTalking ? "Listening" : "On the line"}</p>
             </div>
-            <div className={cn("absolute space-y-4", wide ? "top-[150px] right-[120px] w-[440px]" : "top-[330px] inset-x-8 space-y-2.5")}>
-              <Field label="Customer" value={CALLER.name} show={time >= 15.5} />
-              <Field label="Concern" value="Check engine light on" show={time >= 17.6} />
-              <Field label="Service" value={CALLER.service} show={time >= 18.2} />
-              <Field label="Vehicle" value={CALLER.vehicle} show={time >= 20.4} />
+            <div className={cn("absolute space-y-4", wide ? "top-[150px] right-[120px] w-[440px]" : "top-[300px] inset-x-8 space-y-2")}>
+              <Field compact={!wide} label="Customer" value={CALLER.name} show={time >= 15.5} />
+              <Field compact={!wide} label="Concern" value="Check engine light on" show={time >= 17.6} />
+              <Field compact={!wide} label="Service" value={CALLER.service} show={time >= 18.2} />
+              <Field compact={!wide} label="Vehicle" value={CALLER.vehicle} show={time >= 20.4} />
             </div>
           </motion.div>
         ) : id === "slot" ? (
@@ -581,10 +581,16 @@ function EndScene({ layout, onReplay }: { layout: Layout; onReplay: () => void }
           BayBooked<span className="text-[#60a5fa]">AI</span>
         </span>
       </motion.div>
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7, ease: EASE }} className="mt-8 flex gap-3">
+      <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7, ease: EASE }} className={cn("mt-5 px-6 text-center text-white/70", wide ? "text-[1.3rem]" : "text-[1.05rem]")}>
+        The AI receptionist for auto repair shops.
+      </motion.p>
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7, ease: EASE }} className={cn("mt-8 flex gap-3", !wide && "flex-col items-stretch px-10")}>
         <button type="button" onClick={onReplay} className="flex h-12 items-center gap-2 rounded-full border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
           <RotateCcw className="size-4" aria-hidden /> Replay
         </button>
+        <a href="#explore" className="flex h-12 items-center rounded-full border border-white/20 px-5 text-[15px] font-semibold text-white hover:bg-white/10">
+          Explore the product
+        </a>
         <a href="#book-demo" className="flex h-12 items-center rounded-full bg-white px-6 text-[15px] font-semibold text-[#05080f] hover:bg-white/90">
           Book a demo
         </a>
@@ -608,7 +614,7 @@ export function AfterHoursFilm() {
   const [touched, setTouched] = useState(false);
   const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(true);
-  const [size, setSize] = useState<{ w: number; layout: Layout } | null>(null);
+  const [size, setSize] = useState<{ w: number; h: number; layout: Layout } | null>(null);
 
   const playing = inView && !userPaused && !ended && (!reduced || touched);
   const scene = sceneAt(time);
@@ -619,8 +625,10 @@ export function AfterHoursFilm() {
     if (!el) return;
     const measure = () => {
       const w = el.clientWidth;
-      const layout: Layout = w >= 640 ? "wide" : "tall";
-      setSize({ w: layout === "wide" ? w : Math.min(w, 420), layout });
+      const h = el.clientHeight;
+      // Landscape screens get the 16:9 film; phones in portrait get the 9:16 cut.
+      const layout: Layout = w >= 640 && w / Math.max(1, h) >= 0.85 ? "wide" : "tall";
+      setSize({ w, h, layout });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -699,59 +707,63 @@ export function AfterHoursFilm() {
   };
 
   const design = size ? DESIGN[size.layout] : DESIGN.wide;
-  const scale = size ? size.w / design.w : 1;
   const layout = size?.layout ?? "wide";
   const group = groupOf(scene.id);
+  // Fit the story canvas inside the screen (above the controls), centred.
+  const CONTROLS = 76;
+  const availH = size ? Math.max(200, size.h - CONTROLS) : 0;
+  const scale = size ? Math.min(size.w / design.w, availH / design.h) : 1;
+  const left = size ? (size.w - design.w * scale) / 2 : 0;
+  const top = size ? (availH - design.h * scale) / 2 + 4 : 0;
 
   return (
     <MotionConfig reducedMotion="user">
-      <div ref={root}>
+      <div ref={root} className="relative size-full">
         <audio ref={audio} src={FILM_AUDIO} preload="none" />
-        <div ref={box} className="w-full">
-          <div
-            className="group/film relative mx-auto overflow-hidden rounded-[1.75rem] bg-[#050b18] shadow-[0_60px_140px_-50px_rgb(15_23_42/0.6),0_0_0_1px_rgb(255_255_255/0.08)] dark:shadow-[0_60px_160px_-40px_rgb(47_111_237/0.45),0_0_0_1px_rgb(255_255_255/0.08)]"
-            style={{ width: size?.w ?? "100%", height: size ? design.h * scale : undefined, aspectRatio: size ? undefined : "16 / 9" }}
-          >
-            {size ? (
-              <div className="absolute top-0 left-0 origin-top-left" style={{ width: design.w, height: design.h, transform: `scale(${scale})` }}>
-                <Backdrop id={scene.id} playing={playing} />
-                <AnimatePresence mode="sync">
-                  <motion.div
-                    key={group}
-                    className="absolute inset-0"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    {group === "open" ? <OpenScene layout={layout} /> : null}
-                    {group === "phone" ? <PhoneScene id={scene.id} t={local} layout={layout} /> : null}
-                    {group === "call" ? <CallScene id={scene.id} time={time} layout={layout} /> : null}
-                    {group === "email" ? <EmailScene t={local} layout={layout} /> : null}
-                    {group === "alert" ? <AlertScene layout={layout} /> : null}
-                    {group === "tagline" ? <TaglineScene t={local} layout={layout} /> : null}
-                    {group === "end" ? <EndScene layout={layout} onReplay={replay} /> : null}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            ) : null}
+        <div ref={box} className="group/film absolute inset-0 overflow-hidden bg-[#050b18]">
+          {/* Full-bleed backdrop */}
+          <Backdrop id={scene.id} playing={playing} />
 
-            {/* Big play button before the first play (reduced motion) */}
-            {!playing && !touched && reduced ? (
-              <button type="button" onClick={toggle} aria-label="Play the film" className="absolute inset-0 grid place-items-center bg-black/30">
-                <span className="grid size-20 place-items-center rounded-full bg-white text-[#05080f] shadow-2xl">
-                  <Play className="ml-1 size-8 fill-current" aria-hidden />
-                </span>
-              </button>
-            ) : null}
+          {size ? (
+            <div className="absolute origin-top-left" style={{ left, top, width: design.w, height: design.h, transform: `scale(${scale})` }}>
+              <AnimatePresence mode="sync">
+                <motion.div
+                  key={group}
+                  className="absolute inset-0"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  {group === "open" ? <OpenScene layout={layout} /> : null}
+                  {group === "phone" ? <PhoneScene id={scene.id} t={local} layout={layout} /> : null}
+                  {group === "call" ? <CallScene id={scene.id} time={time} layout={layout} /> : null}
+                  {group === "email" ? <EmailScene t={local} layout={layout} /> : null}
+                  {group === "alert" ? <AlertScene layout={layout} /> : null}
+                  {group === "tagline" ? <TaglineScene t={local} layout={layout} /> : null}
+                  {group === "end" ? <EndScene layout={layout} onReplay={replay} /> : null}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          ) : null}
 
-            {/* Overlay controls */}
-            <div className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 bg-gradient-to-t from-black/60 to-transparent px-4 pt-10 pb-3.5 sm:gap-3 sm:px-5">
+          {/* Big play button before the first play (reduced motion) */}
+          {!playing && !touched && reduced ? (
+            <button type="button" onClick={toggle} aria-label="Play the film" className="absolute inset-0 grid place-items-center bg-black/30">
+              <span className="grid size-20 place-items-center rounded-full bg-white text-[#05080f] shadow-2xl">
+                <Play className="ml-1 size-8 fill-current" aria-hidden />
+              </span>
+            </button>
+          ) : null}
+
+          {/* Controls */}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pt-12 pb-4">
+            <div className="mx-auto flex max-w-[1180px] items-center gap-2.5 px-5 sm:gap-3 sm:px-8">
               <button
                 type="button"
                 onClick={toggle}
                 aria-label={playing ? "Pause film" : "Play film"}
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white"
               >
                 {playing ? <Pause className="size-4 fill-current" aria-hidden /> : <Play className="ml-0.5 size-4 fill-current" aria-hidden />}
               </button>
@@ -761,7 +773,7 @@ export function AfterHoursFilm() {
                 aria-pressed={!muted}
                 aria-label={muted ? "Turn film sound on" : "Mute film"}
                 className={cn(
-                  "flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold backdrop-blur transition focus-visible:outline-2 focus-visible:outline-white",
+                  "flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-semibold backdrop-blur transition focus-visible:outline-2 focus-visible:outline-white",
                   muted ? "bg-white text-[#05080f] hover:bg-white/90" : "bg-white/15 text-white hover:bg-white/25",
                 )}
               >
@@ -785,12 +797,17 @@ export function AfterHoursFilm() {
                   if (e.key === "ArrowRight") seek(Math.min(FILM_DURATION - 0.1, timeRef.current + 3));
                   if (e.key === "ArrowLeft") seek(Math.max(0, timeRef.current - 3));
                 }}
-                className="relative h-6 min-w-0 flex-1 cursor-pointer"
+                className="group/bar relative h-8 min-w-0 flex-1 cursor-pointer"
               >
-                <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/20" />
-                <span className="absolute top-1/2 left-0 h-1 -translate-y-1/2 rounded-full bg-white" style={{ width: `${(time / FILM_DURATION) * 100}%` }} />
+                <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/20 transition-[height] group-hover/bar:h-1.5" />
+                <span className="absolute top-1/2 left-0 h-1 -translate-y-1/2 rounded-full bg-white transition-[height] group-hover/bar:h-1.5" style={{ width: `${(time / FILM_DURATION) * 100}%` }} />
                 {FILM_BEATS.map((b) => (
-                  <span key={b.label} className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70" style={{ left: `${(b.at / FILM_DURATION) * 100}%` }} />
+                  <span
+                    key={b.label}
+                    title={b.label}
+                    className={cn("absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-black/40", time >= b.at ? "bg-white" : "bg-white/50")}
+                    style={{ left: `${(b.at / FILM_DURATION) * 100}%` }}
+                  />
                 ))}
               </div>
               <span className="hidden shrink-0 font-mono text-[12px] text-white/75 tabular-nums sm:inline">
@@ -799,31 +816,6 @@ export function AfterHoursFilm() {
             </div>
           </div>
         </div>
-
-        {/* Beats */}
-        <ol className="mx-auto mt-6 grid max-w-4xl grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6" aria-label="What happens in the film">
-          {FILM_BEATS.map((b, i) => {
-            const on = time >= b.at;
-            return (
-              <li key={b.label}>
-                <button type="button" onClick={() => { seek(b.at); setTouched(true); setUserPaused(false); }} className="group flex w-full flex-col items-center gap-2 text-center">
-                  <span className="relative h-1 w-full overflow-hidden rounded-full bg-[#0e1726]/10 dark:bg-white/10">
-                    <motion.span
-                      className="absolute inset-y-0 left-0 rounded-full bg-[#2f6fed] dark:bg-[#7aa5ff]"
-                      initial={false}
-                      animate={{ width: on ? "100%" : "0%" }}
-                      transition={{ duration: 0.6, ease: EASE }}
-                    />
-                  </span>
-                  <span className={cn("text-[12.5px] font-medium transition-colors", on ? "text-[#0b1221] dark:text-white" : "text-[#0e1726]/45 group-hover:text-[#0e1726]/70 dark:text-white/40 dark:group-hover:text-white/70")}>
-                    <span className="mr-1 font-mono text-[10.5px] opacity-60">0{i + 1}</span>
-                    {b.label}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </MotionConfig>
   );

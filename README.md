@@ -68,13 +68,14 @@ npm start
 Version 1 (`/`) is unchanged apart from one link: **Explore Version 2** in the navbar
 (and in the Resources menu between 1024 and 1279 px, and in the mobile menu).
 
-`/v2` opens with **"After hours"**, a short cinematic film in the hero
+`/v2` opens with **"After hours"**, a short cinematic film that fills the whole first screen
 (`src/components/v2/film/`, script and timing in `src/content/film.ts`). It runs about 44 seconds:
 the shop is closed → Mike calls → missed → forwarded → the AI answers → details collected →
 slot picked → confirmed → email → the owner is notified → taglines.
 It is built in code, not a video file, so it stays sharp and has a portrait layout on phones. It plays
 silently while on screen; **Play with sound** adds the voices, a ring, soft chimes and a quiet
-synthesized pad (`public/v2/film.mp3`). Under it, six beats light up as the film reaches them.
+synthesized pad (`public/v2/film.mp3`). The backdrop fills the screen edge to edge; the story content is
+scaled to fit and centred above the controls, so nothing is hidden under the navbar.
 
 After the film come "What happens when you can't pick up?" (without vs. with), the full call, a
 features grid, the product explorer and the closing call to action.

@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { AfterHoursFilm } from "@/components/v2/film/after-hours-film";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -63,77 +62,10 @@ export function V2Nav() {
 }
 
 export function V2Hero() {
-  const reduced = useReducedMotion();
   return (
-    <section className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 overflow-hidden">
-          <Image src="/v2/welcome-banner.jpg" alt="" fill priority sizes="100vw" className="v2-kenburns object-cover object-[70%_50%] opacity-[0.14] dark:opacity-35" />
-        </div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgb(57_120_246/0.16),transparent_70%),linear-gradient(180deg,rgb(246_248_252/0.55)_0%,#f6f8fc_85%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgb(57_120_246/0.25),transparent_70%),linear-gradient(180deg,rgb(5_8_15/0.55)_0%,#05080f_85%)]" />
-        <div className="v2-grid absolute inset-0" />
-        <div className="v2-grain" />
-      </div>
-
-      <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
-        <motion.p
-          initial={reduced ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#0e1726]/10 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#0e1726]/75 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/75"
-        >
-          <span className="size-1.5 rounded-full bg-[#34d399]" /> The AI receptionist for auto repair shops
-        </motion.p>
-        <motion.h1
-          initial={reduced ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.08, ease: EASE }}
-          className="mx-auto mt-6 max-w-4xl font-display text-[2.35rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-[#0b1221] sm:text-[3.6rem] dark:text-white lg:text-[4.3rem]"
-        >
-          See how BayBookedAI turns missed calls into{" "}
-          <span className="bg-[linear-gradient(100deg,#2f6fed,#3978f6_45%,#7c5cff)] bg-clip-text text-transparent dark:bg-[linear-gradient(100deg,#9cbcff,#3978f6_45%,#a78bfa)]">booked appointments.</span>
-        </motion.h1>
-        <motion.p
-          initial={reduced ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.16, ease: EASE }}
-          className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-[#0e1726]/65 sm:text-[18px] dark:text-white/65"
-        >
-          It&apos;s 6:42 PM and the shop is closed. Watch what happens when Mike calls.
-        </motion.p>
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.24, ease: EASE }}
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
-          <a
-            href="#film"
-            className="group flex h-12 items-center gap-2.5 rounded-full bg-[#0b1221] pr-5 pl-2 text-[15px] font-semibold text-white shadow-[0_20px_50px_-15px_rgb(57_120_246/0.7)] transition hover:bg-[#0b1221]/90 dark:bg-white dark:text-[#05080f] dark:hover:bg-white/90"
-          >
-            <span className="grid size-8 place-items-center rounded-full bg-[#3978f6] text-white">
-              <Play className="ml-0.5 size-3.5 fill-current" aria-hidden />
-            </span>
-            Watch the film
-          </a>
-          <a href="#explore" className="group flex h-12 items-center gap-2 rounded-full border border-[#0e1726]/15 bg-white/60 px-5 text-[15px] font-semibold text-[#0b1221] transition hover:border-[#0e1726]/30 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:border-white/30 dark:hover:bg-white/[0.04]">
-            Explore the product <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
-          </a>
-        </motion.div>
-
-      </div>
-
-      {/* The "After hours" film */}
-      <motion.div
-        initial={reduced ? false : { opacity: 0, y: 40, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
-        id="film"
-        className="relative mx-auto mt-14 max-w-[1180px] scroll-mt-20 px-5 sm:mt-16 sm:px-8"
-      >
-        <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-20 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgb(57_120_246/0.22),transparent_65%)] blur-2xl" aria-hidden />
-        <AfterHoursFilm />
-      </motion.div>
+    <section id="film" className="relative h-[100svh] min-h-[560px] bg-[#050b18] pt-16" aria-label="BayBookedAI film">
+      <h1 className="sr-only">See how BayBookedAI turns missed calls into booked appointments.</h1>
+      <AfterHoursFilm />
     </section>
   );
 }
